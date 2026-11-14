@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administration | AR Logistics RDC</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { background: var(--grey); font-weight: 400; font-size: 16px; }
+  .adm-top { background: #101826; color: #fff; border-bottom: 4px solid var(--red); }
+  .adm-top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+  .adm-top .brand { color: #fff; }
+  .adm-top .brand img { height: 42px; }
+  .adm-top .brand-name { display: block; font-size: 15px; }
+  .adm-top .who { display: flex; align-items: center; gap: 14px; font-size: 14px; color: #c8d3e6; }
+  .adm-top button { background: none; border: 1px solid rgba(255,255,255,.5); color: #fff; font: inherit; font-size: 14px; padding: 7px 12px; cursor: pointer; }
+  .adm-top button:hover { background: #fff; color: var(--navy); }
+  .login { max-width: 420px; margin: 80px auto; background: #fff; padding: 36px; border-top: 4px solid var(--gold); display: grid; gap: 16px; }
+  .login h1 { font-size: 26px; color: var(--navy); }
+  .login p { font-size: 14.5px; color: var(--muted); }
+  .login .alt { text-align: center; }
+  .login .link-btn { font-size: 14.5px; }
+  .pw { position: relative; display: block; }
+  .pw input { padding-right: 46px; }
+  .pw .eye { position: absolute; right: 2px; top: 2px; bottom: 2px; width: 42px; display: grid; place-items: center; background: none; border: 0; color: var(--muted); cursor: pointer; }
+  .pw .eye:hover { color: var(--navy); }
+  .pw .eye svg { width: 21px; height: 21px; }
+  .regles { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13.5px; color: var(--muted); }
+  .regles li::before { content: "○"; display: inline-block; width: 1.4em; }
+  .regles li.ok { color: #17924b; }
+  .regles li.ok::before { content: "✓"; }
+  .err { color: var(--red-dark); font-size: 14.5px; min-height: 1.2em; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 28px 0 0; border-bottom: 1px solid #9aa3b3; }
+  .tabs button { font: inherit; font-weight: 600; font-size: 15.5px; background: none; border: 0; border-bottom: 4px solid transparent; padding: 12px 16px; cursor: pointer; color: var(--navy); margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { border-bottom-color: var(--red); color: var(--red-dark); }
+  .tabs .badge { background: var(--red); color: #fff; font-size: 12px; padding: 1px 7px; margin-left: 6px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 26px 0 16px; }
+  .panel-head h2 { font-size: 24px; color: var(--navy); }
+  .panel-head .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .abtn { font: inherit; font-size: 14.5px; font-weight: 500; padding: 9px 14px; border: 1px solid var(--navy); background: #fff; color: var(--navy); cursor: pointer; }
+  .abtn:hover { background: var(--navy); color: #fff; }
+  .abtn.main { background: var(--red); border-color: var(--red); color: #fff; }
+  .abtn.main:hover { background: var(--red-dark); }
+  .abtn.danger { border-color: var(--red); color: var(--red-dark); }
+  .abtn.danger:hover { background: var(--red); color: #fff; }
+  .abtn.small { padding: 5px 10px; font-size: 13.5px; }
+  .cards { display: grid; gap: 14px; padding-bottom: 80px; }
+  .rec { background: #fff; border: 1px solid var(--line); border-left: 4px solid #9aa3b3; padding: 18px 20px; display: grid; gap: 10px; }
+  .rec.new { border-left-color: var(--red); }
+  .rec-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .rec-top b { font-size: 17px; color: var(--navy); }
+  .rec-top .date { font-size: 13.5px; color: var(--muted); }
+  .rec dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; font-size: 15px; }
+  .rec dt { color: var(--muted); }
+  .rec dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .rec ul { margin: 0; padding-left: 18px; font-size: 15px; }
+  .rec select { width: auto; padding: 7px 10px; font-size: 14.5px; }
+  .tbl-wrap { background: #fff; border: 1px solid var(--line); overflow-x: auto; margin-bottom: 80px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: var(--grey); white-space: nowrap; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.acts { white-space: nowrap; text-align: right; }
+  .off { opacity: .5; }
+  .vide { background: #fff; border: 1px dashed #9aa3b3; padding: 40px 20px; text-align: center; color: var(--muted); margin-bottom: 80px; }
+  dialog { border: 0; padding: 0; width: min(680px, calc(100vw - 24px)); max-height: calc(100vh - 24px); }
+  dialog::backdrop { background: rgba(6,16,38,.6); }
+  dialog form { display: grid; gap: 14px; padding: 26px; }
+  dialog h3 { font-size: 21px; color: var(--navy); }
+  dialog .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  dialog fieldset { border: 1px solid var(--line); padding: 14px; display: grid; gap: 12px; margin: 0; }
+  dialog legend { font-size: 13px; font-weight: 600; color: var(--muted); padding: 0 6px; }
+  dialog .check { display: flex; align-items: center; gap: 10px; }
+  dialog .check input { width: auto; }
+  dialog .foot { display: flex; justify-content: flex-end; gap: 8px; }
+  dialog textarea { min-height: 70px; }
+  @media (max-width: 600px) { dialog .two { grid-template-columns: 1fr; } .rec dl { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="adm-top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo-mark.png" alt="AR" width="690" height="310"><span class="brand-name">ADMINISTRATION</span></a>
+    <div class="who" id="who" hidden><span id="who-mail"></span><button type="button" id="change-open">Mot de passe</button><button type="button" id="logout">Se déconnecter</button></div>
+  </div>
+</div>
+
+<!-- Connexion -->
+<form class="login" id="login" hidden>
+  <h1>Connexion</h1>
+  <p>Espace réservé à l'équipe d'AR Logistics RDC.</p>
+  <label>E-mail<input name="email" type="email" required autocomplete="username"></label>
+  <label>Mot de passe<span class="pw"><input name="password" type="password" required autocomplete="current-password"></span></label>
+  <button class="btn btn-primary no-arrow" type="submit" style="justify-content:center">Se connecter</button>
+  <p class="err" id="login-err" role="alert"></p>
+  <p class="alt">Pas encore de compte ? <button class="link-btn" type="button" data-go="signup">Créer un compte</button></p>
+</form>
+
+<!-- Création de compte -->
+<form class="login" id="signup" hidden>
+  <h1>Créer un compte</h1>
+  <p>Votre compte devra ensuite être autorisé par un administrateur.</p>
+  <label>E-mail<input name="email" type="email" required autocomplete="username"></label>
+  <label>Mot de passe<span class="pw"><input name="password" type="password" required autocomplete="new-password" data-regles></span></label>
+  <label>Confirmer le mot de passe<span class="pw"><input name="confirm" type="password" required autocomplete="new-password"></span></label>
+  <ul class="regles" data-regles-pour="signup"></ul>
+  <button class="btn btn-primary no-arrow" type="submit" style="justify-content:center">Créer mon compte</button>
+  <p class="err" id="signup-err" role="alert"></p>
+  <p class="alt">Déjà un compte ? <button class="link-btn" type="button" data-go="login">Se connecter</button></p>
+</form>
+
+<!-- Changement de mot de passe (obligatoire à la première connexion) -->
+<form class="login" id="change" hidden>
+  <h1 id="change-title">Choisissez votre mot de passe</h1>
+  <p id="change-lead">Votre mot de passe actuel est temporaire. Remplacez-le pour continuer.</p>
+  <label>Nouveau mot de passe<span class="pw"><input name="password" type="password" required autocomplete="new-password" data-regles></span></label>
+  <label>Confirmer le mot de passe<span class="pw"><input name="confirm" type="password" required autocomplete="new-password"></span></label>
+  <ul class="regles" data-regles-pour="change"></ul>
+  <button class="btn btn-primary no-arrow" type="submit" style="justify-content:center">Enregistrer le mot de passe</button>
+  <p class="err" id="change-err" role="alert"></p>
+  <p class="alt" id="change-cancel" hidden><button class="link-btn" type="button" id="change-back">Annuler</button></p>
+</form>
+
+<!-- Compte en attente d'autorisation -->
+<div class="login" id="pending" hidden>
+  <h1>Compte en attente</h1>
+  <p>Votre compte <b id="pending-mail"></b> existe, mais il n'est pas encore autorisé à administrer le site. Demandez à un administrateur de l'ajouter dans l'onglet « Administrateurs ».</p>
+  <button class="abtn" type="button" id="pending-out">Se déconnecter</button>
+</div>
+
+<!-- Tableau de bord -->
+<main class="wrap" id="app" hidden>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="commandes" aria-selected="true">Commandes<span class="badge" id="b-commandes" hidden></span></button>
+    <button role="tab" data-tab="devis" aria-selected="false">Devis<span class="badge" id="b-devis" hidden></span></button>
+    <button role="tab" data-tab="produits" aria-selected="false">Produits</button>
+    <button role="tab" data-tab="equipe" aria-selected="false">Équipe</button>
+    <button role="tab" data-tab="admins" aria-selected="false">Administrateurs</button>
+  </div>
+  <div class="panel-head"><h2 id="p-title"></h2><div class="acts" id="p-acts"></div></div>
+  <p class="err" id="p-err" role="alert"></p>
+  <div id="p-body"></div>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="dlg-form"></form></dialog>
+
+<script src="config.js"></script>
+<script src="backend.js"></script>
+<script src="produits.js"></script>
+<script src="equipe.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
