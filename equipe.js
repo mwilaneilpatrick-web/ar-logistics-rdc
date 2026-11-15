@@ -16,5 +16,6 @@ window.AR_EQUIPE = [
   { nom: "", role: { fr: "Directeur de la Logistique (CLO)", en: "Chief Logistics Officer", zh: "首席物流官" }, photo: "" },
   { nom: "", role: { fr: "Directeur Financier (CFO)", en: "Chief Financial Officer", zh: "首席财务官" }, photo: "" },
   { nom: "", role: { fr: "Directeur E-commerce", en: "Director of eCommerce", zh: "电子商务总监" }, photo: "" },
-  { nom: "", role: { fr: "Directeur Commercial et Marketing", en: "Director of Sales and Marketing", zh: "销售与市场总监" }, photo: "" }
+  { nom: "", role: { fr: "Directeur Commercial et Marketing", en: "Director of Sales and Marketing", zh: "销售与市场总监" }, photo: "" },
+  { nom: "", role: { fr: "Conseiller juridique", en: "Legal Counsel", zh: "法律顾问" }, photo: "" }
 ];
