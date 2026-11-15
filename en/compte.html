@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My account | AR Logistics RDC</title>
+<meta name="description" content="Create your AR Logistics RDC customer account, individual or company, and track your orders.">
+<meta property="og:title" content="My account | AR Logistics RDC">
+<meta property="og:description" content="Create your AR Logistics RDC customer account, individual or company, and track your orders.">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="fr" href="../compte.html">
+<link rel="alternate" hreflang="en" href="../en/compte.html">
+<link rel="alternate" hreflang="zh-Hans" href="../zh/compte.html">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="AR Logistics RDC — home">
+      <img src="../assets/logo-mark.png" alt="AR" width="690" height="310"><span class="brand-name">LOGISTICS <em>RDC</em></span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links" id="menu">
+        <li data-menu="a-propos"><a href="a-propos.html">About us</a></li>
+        <li data-menu="services"><a href="services.html">Services</a></li>
+        <li data-menu="atouts"><a href="atouts.html">Our strengths</a></li>
+        <li data-menu="methode"><a href="methode.html">How we work</a></li>
+        <li data-menu="boutique"><a href="boutique.html">Shop</a></li>
+        <li data-menu="contact"><a class="btn btn-line no-arrow" href="contact.html">Request a quote</a></li>
+        <li class="acct"><a href="compte.html" aria-current="page" title="My account"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>My account</span></a></li>
+        <li class="lang" aria-label="Language"><a href="../compte.html" lang="fr">FR</a><a href="../en/compte.html" lang="en" aria-current='true'>EN</a><a href="../zh/compte.html" lang="zh-Hans">中文</a></li>
+      </ul>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shop-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Home</a> / My account</div>
+      <h1>My account</h1>
+      <p>Individuals and companies: order faster and track your orders.</p>
+    </div>
+  </div>
+  <section class="last">
+    <div class="wrap">
+
+      <div class="acc-box" id="acc-login">
+        <form class="card-form" id="login-form">
+          <h2>Sign in</h2>
+          <label>E-mail<input name="email" type="email" required autocomplete="username"></label>
+          <label>Password<span class="pw"><input name="password" type="password" required autocomplete="current-password"></span></label>
+          <button class="btn btn-primary no-arrow" type="submit">Sign in</button>
+          <p class="form-note msg" id="login-msg" role="alert"></p>
+          <p class="form-note">No account yet? <button class="link-btn" type="button" data-go="acc-signup">Create an account</button></p>
+        </form>
+      </div>
+
+      <div class="acc-box wide" id="acc-signup" hidden>
+        <form class="card-form" id="signup-form">
+          <h2>Create an account</h2>
+          <div class="seg">
+          <label><input type="radio" name="type" value="physique" checked><span>Individual</span></label>
+          <label><input type="radio" name="type" value="morale"><span>Company</span></label>
+        </div>
+        <label data-morale hidden>Company name<input name="societe" autocomplete="organization"></label>
+        <div class="field-row" data-morale hidden>
+          <label>RCCM<input name="rccm"></label>
+          <label>National ID (Id. Nat.)<input name="id_nat"></label>
+        </div>
+        <label data-morale hidden>Tax ID number<input name="numero_impot"></label>
+        <div class="field-row">
+          <label>Full name<input name="nom" required autocomplete="name"></label>
+          <label>Phone<input name="telephone" type="tel" required autocomplete="tel" placeholder="+243"></label>
+        </div>
+        <label>Address<input name="adresse" autocomplete="street-address"></label>
+        <div class="field-row">
+          <label>Province<select name="province_id"></select></label>
+          <label>City or commune<select name="zone_id"></select></label>
+        </div>
+          <label>E-mail<input name="email" type="email" required autocomplete="username"></label>
+          <div class="field-row">
+            <label>Password<span class="pw"><input name="password" type="password" required autocomplete="new-password" data-regles></span></label>
+            <label>Confirm password<span class="pw"><input name="confirm" type="password" required autocomplete="new-password"></span></label>
+          </div>
+          <ul class="regles"><li>At least 8 characters</li><li>at least one capital letter</li><li>at least one special character (e.g. ! @ # ?)</li></ul>
+          <button class="btn btn-primary no-arrow" type="submit">Create my account</button>
+          <p class="form-note msg" id="signup-msg" role="alert"></p>
+          <p class="form-note">Already have an account? <button class="link-btn" type="button" data-go="acc-login">Sign in</button></p>
+        </form>
+      </div>
+
+      <div id="acc-home" hidden>
+        <div class="acc-head">
+          <p>Signed in as <b id="acc-mail"></b></p>
+          <button class="btn btn-line no-arrow" type="button" id="acc-logout">Sign out</button>
+        </div>
+        <p class="notice" id="acc-suspended" hidden>Your account is suspended. Please contact us for more information.</p>
+        <div class="acc-grid">
+          <div>
+            <h2 class="acc-title">My orders</h2>
+            <div id="acc-orders"></div>
+            <a class="btn btn-primary" href="boutique.html" style="margin-top:22px">Go to the shop</a>
+          </div>
+          <div>
+            <form class="card-form" id="profile-form">
+              <h2>My details</h2>
+              <div class="seg">
+          <label><input type="radio" name="type" value="physique" checked><span>Individual</span></label>
+          <label><input type="radio" name="type" value="morale"><span>Company</span></label>
+        </div>
+        <label data-morale hidden>Company name<input name="societe" autocomplete="organization"></label>
+        <div class="field-row" data-morale hidden>
+          <label>RCCM<input name="rccm"></label>
+          <label>National ID (Id. Nat.)<input name="id_nat"></label>
+        </div>
+        <label data-morale hidden>Tax ID number<input name="numero_impot"></label>
+        <div class="field-row">
+          <label>Full name<input name="nom" required autocomplete="name"></label>
+          <label>Phone<input name="telephone" type="tel" required autocomplete="tel" placeholder="+243"></label>
+        </div>
+        <label>Address<input name="adresse" autocomplete="street-address"></label>
+        <div class="field-row">
+          <label>Province<select name="province_id"></select></label>
+          <label>City or commune<select name="zone_id"></select></label>
+        </div>
+              <button class="btn btn-primary no-arrow" type="submit">Save</button>
+              <p class="form-note msg" id="profile-msg" role="status"></p>
+            </form>
+            <form class="card-form" id="pw-form" style="margin-top:22px">
+              <h2>Change my password</h2>
+              <label>New password<span class="pw"><input name="password" type="password" required autocomplete="new-password" data-regles></span></label>
+              <label>Confirm password<span class="pw"><input name="confirm" type="password" required autocomplete="new-password"></span></label>
+              <ul class="regles"><li>At least 8 characters</li><li>at least one capital letter</li><li>at least one special character (e.g. ! @ # ?)</li></ul>
+              <button class="btn btn-line no-arrow" type="submit">Change password</button>
+              <p class="form-note msg" id="pw-msg" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="../assets/logo-mark.png" alt="AR Logistics RDC" width="690" height="310">
+          <div class="slogan">Logistics<b>you can trust</b></div>
+        </div>
+        <p style="max-width:30em">Logistics, transport and import-export from Lubumbashi, Democratic Republic of the Congo.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="a-propos.html">About us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="atouts.html">Our strengths</a></li>
+            <li><a href="methode.html">How we work</a></li>
+            <li><a href="equipe.html">Our team</a></li>
+            <li><a href="boutique.html">Shop</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal information</h4>
+          <ul>
+            <li>AR Logistics RDC SARL</li>
+            <li>RCCM : CD/LSH/RCCM/25-B-01343</li>
+            <li>Tax ID : A2540891A</li>
+            <li>23, av. Polytechnique, Q/CRAA, Lubumbashi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> AR Logistics RDC SARL. All rights reserved.</span>
+      <span>Powered by <a class="credit" href="https://www.cintechx.com/" target="_blank" rel="noopener">CIN TechX</a></span>
+    </div>
+  </div>
+</footer>
+<script>window.AR_LANG="en";window.AR_ROOT="../";window.AR_T={"noEmail": "The receiving e-mail address has not been set up yet.", "quoteSubject": "Quote request", "toFill": "Name to be added", "all": "All", "onRequest": "Price on request", "add": "Add", "less": "Decrease quantity", "more": "Increase quantity", "qty": "Quantity", "noResult": "No product matches your search.", "emptyCart": "Your cart is empty.", "quoteLine": "On quote", "plusQuote": " + quote", "remove": "Remove", "yourCart": "Your cart", "yourOrder": "Your order", "total": "Estimated total", "added": "Added to cart: ", "sendHint": "Your order opens in your messaging app, already written: you just have to send it.", "notSetUp": "Order reception has not been set up yet. You can copy your order and send it to us.", "copied": "Order copied", "sending": "Sending…", "sendError": "Sending failed. Check your connection and try again.", "dbHint": "Your order goes straight to our team, who will call you back to confirm it.", "sentTitle": "Order sent", "quoteSent": "Your request has been sent. We will get back to you shortly.", "free": "Free", "mmPayTo": "Send the amount by {op} to {num}", "mmThenRef": "Then enter the transaction reference below (or give it to our team later).", "mmWeCall": "Our team will give you the payment number when confirming the order.", "doneMm": "Our team confirms the order as soon as payment is received.", "doneCard": "Our team will contact you for the card payment.", "donePickup": "You pay on collection at our head office. Our team will let you know as soon as the order is ready.", "doneDelivery": "You pay on delivery. Our team will call you to agree on a time.", "errRobot": "The anti-robot answer is incorrect. A new question has been set.", "errTooMany": "Too many orders sent with this number. Try again in an hour or call us.", "errUnavailable": "This collection or payment option is no longer available. Please reload the page.", "errAddress": "Please enter the delivery address.", "errCart": "Your cart is no longer valid. Please go back to the shop.", "signedInAs": "Signed in as", "guestHint": "You are ordering as a guest.", "signInLink": "Sign in or create an account", "showPw": "Show password", "hidePw": "Hide password", "pwRules": "The password does not meet the rules above.", "pwDiffer": "The two passwords do not match.", "badLogin": "Sign-in refused: wrong e-mail or password.", "confirmFirst": "Please confirm your address first using the link sent by e-mail.", "checkMail": "Account created. Confirm your address with the link sent by e-mail, then sign in.", "signupFailed": "Could not create the account:", "saved": "Saved.", "noOrders": "You have not placed any orders yet.", "modePickup": "collection at head office", "modeDelivery": "delivery", "st_nouvelle": "Order received", "st_confirmée": "Order confirmed", "st_livrée": "Order delivered", "st_annulée": "Order cancelled", "pay_en attente": "payment pending", "pay_payé": "paid", "pay_remboursé": "refunded", "pay_échoué": "payment failed", "chooseProvince": "Choose a province", "chooseZone": "Choose a city or commune", "zoneFirst": "Choose the city or commune", "errZone": "Please choose your province, then your city or commune.", "details": "View details", "adminArea": "You are an administrator of this site.", "adminOpen": "Open the dashboard", "numberOf": "{op} number", "cardNumberOf": "{op} card number", "mmIncomplete": "Incomplete number: 9 digits expected after +243.", "mmWrongOp": "This is not a {op} number.", "mmPrefixes": "{op} prefixes:", "mmValid": "Valid {op} number.", "cardIncomplete": "Incomplete number.", "cardInvalid": "Invalid card number.", "cardWrongBrand": "This is not a {op} card number.", "cardFormat": "Expiry: expected format MM/YY.", "cardExpired": "Card expired.", "cardCvv": "CVV: 3 digits expected.", "cardNotStored": "These details are neither stored nor transmitted.", "methMm": "mobile money", "methCard": "card", "onlineOff": "Payment by {m} is not connected yet: confirmation is disabled for this payment method. To order now, choose pay on receipt.", "payRulePickup": "Collection at head office: all the goods are paid in full. No delivery fee.", "payRuleDelivery": "Delivery: the goods and the delivery fee (depending on your province and city or commune) are paid in full.", "savedAt": "{op}", "copyPrompt": "Copy your order:"};</script>
+<script src="../config.js"></script>
+<script src="../backend.js"></script>
+<script src="../compte.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

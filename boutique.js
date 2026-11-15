@@ -56,12 +56,12 @@
       (categorie === "Tous" || p.cat === categorie) &&
       (!q || (p.nom + " " + p.cat + " " + p.desc + " " + tp(p, "nom") + " " + tr(p.cat) + " " + tp(p, "desc")).toLowerCase().includes(q)));
     $("products").innerHTML = liste.length ? liste.map(p =>
-      '<article class="product">' +
-        '<div class="thumb"><span class="tag">' + esc(tr(p.cat)) + "</span>" +
+      '<article class="product" data-id="' + esc(p.id) + '">' +
+        '<div class="thumb" data-voir role="button" tabindex="0" aria-label="' + esc(t("details") + " : " + tp(p, "nom")) + '"><span class="tag">' + esc(tr(p.cat)) + "</span>" +
           (p.image ? '<img src="' + esc(/^https?:/.test(p.image) ? p.image : ROOT + p.image) + '" alt="' + esc(tp(p, "nom")) + '" loading="lazy">' : (ICONES[p.cat] || ICONE_DEFAUT)) +
         "</div>" +
         '<div class="info">' +
-          "<h3>" + esc(tp(p, "nom")) + "</h3>" +
+          '<h3><button type="button" class="voir" data-voir>' + esc(tp(p, "nom")) + "</button></h3>" +
           '<p class="desc">' + esc(tp(p, "desc")) + "</p>" +
           '<div class="price">' + (p.prix == null ? esc(t("onRequest")) : prix(p.prix) + " <small>/ " + esc(tr(p.unite)) + "</small>") + "</div>" +
           '<div class="buy">' +
@@ -95,21 +95,10 @@
         "</div>").join("");
   }
 
-  function etape(nom) {
-    const cmd = nom === "commande", fini = nom === "fini";
-    $("view-cart").hidden = cmd || fini; $("foot-cart").hidden = cmd || fini; $("view-checkout").hidden = !cmd; $("view-done").hidden = !fini;
-    $("drawer-title").textContent = fini ? t("sentTitle") : cmd ? t("yourOrder") : t("yourCart");
-    if (cmd) {
-      $("recap").innerHTML = lignes().map(l =>
-        "<div><span>" + l.q + " × " + esc(tp(l.p, "nom")) + "</span><span>" + (l.p.prix == null ? esc(t("quoteLine")) : prix(l.p.prix * l.q)) + "</span></div>").join("") +
-        '<div style="font-weight:700;border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>' + esc(t("total")) + "</span><span>" + texteTotal() + "</span></div>";
-    }
-  }
-
   let dernierFocus = null;
   function ouvrir() {
     dernierFocus = document.activeElement;
-    etape("panier"); rendrePanier();
+    rendrePanier();
     $("drawer").classList.add("open"); $("overlay").classList.add("open");
     document.body.style.overflow = "hidden";
     $("close-cart").focus();
@@ -135,7 +124,33 @@
   });
   $("search").addEventListener("input", e => { recherche = e.target.value; rendreProduits(); });
 
+  // Fiche produit agrandie
+  let ficheId = null;
+  function voir(id) {
+    const p = parId(id); if (!p) return;
+    ficheId = id;
+    $("pd-cat").textContent = tr(p.cat); $("pd-nom").textContent = tp(p, "nom"); $("pd-desc").textContent = tp(p, "desc");
+    $("pd-prix").innerHTML = p.prix == null ? esc(t("onRequest")) : prix(p.prix) + " <small>/ " + esc(tr(p.unite)) + "</small>";
+    $("pd-unite").textContent = tr(p.unite); $("pd-ref").textContent = p.id; $("pd-qty").value = 1;
+    $("pd-img").innerHTML = p.image ? '<img src="' + esc(/^https?:/.test(p.image) ? p.image : ROOT + p.image) + '" alt="' + esc(tp(p, "nom")) + '">' : (ICONES[p.cat] || ICONE_DEFAUT);
+    $("pdlg").showModal();
+  }
+  $("pd-close").addEventListener("click", () => $("pdlg").close());
+  $("pdlg").addEventListener("click", e => {
+    if (e.target === $("pdlg")) return $("pdlg").close();          // clic sur le fond
+    const pas = e.target.closest("[data-step]");
+    if (pas) $("pd-qty").value = Math.max(1, lireQte($("pd-qty")) + Number(pas.dataset.step));
+  });
+  $("pd-add").addEventListener("click", () => {
+    const q = lireQte($("pd-qty"));
+    panier[ficheId] = Math.min(9999, (panier[ficheId] || 0) + q); sauver(); rendrePanier();
+    $("pdlg").close(); toast(t("added") + q + " × " + tp(parId(ficheId), "nom"));
+  });
+  $("products").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".thumb[data-voir]")) { e.preventDefault(); voir(e.target.closest(".product").dataset.id); } });
+
   $("products").addEventListener("click", e => {
+    const fiche = e.target.closest("[data-voir]");
+    if (fiche) return voir(fiche.closest(".product").dataset.id);
     const pas = e.target.closest("[data-step]");
     if (pas) { const i = pas.parentNode.querySelector("input"); i.value = Math.max(1, lireQte(i) + Number(pas.dataset.step)); return; }
     const add = e.target.closest("[data-add]");
@@ -165,65 +180,7 @@
   $("close-cart").addEventListener("click", fermer);
   $("overlay").addEventListener("click", fermer);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && $("drawer").classList.contains("open")) fermer(); });
-  $("go-checkout").addEventListener("click", () => { if (lignes().length) etape("commande"); });
-  $("back-cart").addEventListener("click", () => etape("panier"));
-
-  // ── Envoi de la commande ──
-  const waOk = /^\d{8,15}$/.test(CFG.whatsapp || ""), mailOk = !!CFG.email;
-  $("send-db").hidden = !DB.actif;
-  $("send-wa").hidden = !waOk;
-  $("send-mail").hidden = !mailOk;
-  $("send-copy").hidden = DB.actif || waOk || mailOk;
-  $("checkout-note").textContent = DB.actif ? t("dbHint") : (waOk || mailOk) ? t("sendHint") : t("notSetUp");
-
-  // Le message reçu par l'équipe est toujours rédigé en français
-  const prixFr = n => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(n) + " " + DEVISE;
-  function message(d) {
-    return "NOUVELLE COMMANDE — Boutique AR Logistics RDC\n\n" +
-      lignes().map(l => "• " + l.q + " × " + l.p.nom + " — " + (l.p.prix == null ? "sur devis" : prixFr(l.p.prix * l.q))).join("\n") +
-      "\n\nTotal indicatif : " + prixFr(total()) + (aDevis() ? " + devis" : "") +
-      (LANG !== "fr" ? "\nLangue du client : " + { en: "anglais", zh: "chinois" }[LANG] : "") +
-      "\n\nClient : " + d.get("nom") +
-      "\nTéléphone : " + d.get("tel") +
-      "\nLivraison : " + d.get("adresse") +
-      (d.get("notes") ? "\nRemarques : " + d.get("notes") : "");
-  }
-
-  // Enregistre la commande dans la base (prix relus dans le catalogue, pas dans la page)
-  function enregistrer(d) {
-    return DB.ajouter("commandes", {
-      client_nom: d.get("nom"), client_tel: d.get("tel"), adresse: d.get("adresse"), notes: d.get("notes") || null, langue: LANG,
-      lignes: lignes().map(l => ({ id: l.p.id, nom: l.p.nom, quantite: l.q, prix: l.p.prix, unite: l.p.unite })),
-      total: total(), avec_devis: aDevis()
-    });
-  }
-  function termine() { panier = {}; sauver(); rendrePanier(); $("checkout").reset(); etape("fini"); }
-
-  let envoiEnCours = false;
-  $("checkout").addEventListener("submit", async e => {
-    e.preventDefault();
-    if (!lignes().length || envoiEnCours) return;
-    const via = (e.submitter && e.submitter.dataset.via) || (DB.actif ? "db" : waOk ? "whatsapp" : mailOk ? "email" : "copie");
-    const d = new FormData(e.target), txt = message(d), note = $("checkout-note");
-    if (via === "copie") {
-      const fini = () => toast(t("copied"));
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(fini, () => window.prompt(t("copyPrompt"), txt));
-      else window.prompt(t("copyPrompt"), txt);
-      return;
-    }
-    // WhatsApp / e-mail : on ouvre la messagerie tout de suite (sinon le navigateur bloque la fenêtre)
-    if (via === "whatsapp") window.open("https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
-    if (via === "email") location.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent("Commande boutique — " + d.get("nom")) + "&body=" + encodeURIComponent(txt);
-    if (!DB.actif) return;
-    envoiEnCours = true; note.style.color = ""; note.textContent = t("sending");
-    try { await enregistrer(d); termine(); note.textContent = t("dbHint"); }
-    catch (err) {
-      if (via === "db") { note.textContent = t("sendError"); note.style.color = "#b81f17"; }
-      else termine();   // déjà transmise par WhatsApp ou e-mail
-    }
-    envoiEnCours = false;
-  });
-  $("done-close").addEventListener("click", fermer);
+  $("go-checkout").addEventListener("click", () => { if (lignes().length) location.href = "commande.html"; });
 
   // ── Démarrage (menu et pied de page : voir site.js) ──
   $("notice").hidden = !CFG.prixIndicatifs;

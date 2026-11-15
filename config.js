@@ -4,14 +4,14 @@
 // ─────────────────────────────────────────────────────────────
 window.AR_CONFIG = {
   // Numéro affiché sur le site, ex. "+243 99 000 0000"
-  telephone: "",
+  telephone: "+243 976 700 076",
 
   // Numéro WhatsApp qui reçoit les commandes : chiffres seulement,
   // avec l'indicatif pays, sans "+" ni espaces. Ex. "243990000000"
   whatsapp: "",
 
   // Adresse e-mail qui reçoit les demandes de devis et les commandes
-  email: "",
+  email: "deborahamourub@gmail.com",
 
   // Base de données Supabase : enregistre les commandes et les devis,
   // et fournit le catalogue et l'équipe gérés depuis admin.html.

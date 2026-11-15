@@ -25,12 +25,13 @@
     </a>
     <div class="nav-right">
       <ul class="nav-links" id="menu">
-        <li><a href="services.html">Services</a></li>
-        <li><a href="atouts.html">Nos atouts</a></li>
-        <li><a href="methode.html">Méthode</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="boutique.html" aria-current="page">Boutique</a></li>
-        <li><a class="btn btn-line no-arrow" href="contact.html">Demander un devis</a></li>
+        <li data-menu="a-propos"><a href="a-propos.html">À propos</a></li>
+        <li data-menu="services"><a href="services.html">Services</a></li>
+        <li data-menu="atouts"><a href="atouts.html">Nos atouts</a></li>
+        <li data-menu="methode"><a href="methode.html">Méthode</a></li>
+        <li data-menu="boutique"><a href="boutique.html" aria-current="page">Boutique</a></li>
+        <li data-menu="contact"><a class="btn btn-line no-arrow" href="contact.html">Demander un devis</a></li>
+        <li class="acct"><a href="compte.html" title="Mon compte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Mon compte</span></a></li>
         <li class="lang" aria-label="Langue"><a href="boutique.html" lang="fr" aria-current='true'>FR</a><a href="en/boutique.html" lang="en">EN</a><a href="zh/boutique.html" lang="zh-Hans">中文</a></li>
       </ul>
       <button class="cart-btn" id="open-cart" aria-haspopup="dialog">
@@ -52,8 +53,8 @@
       <h1>Matériaux de construction</h1>
       <p>Composez votre panier, envoyez votre commande : notre équipe vous confirme la disponibilité, le prix et la livraison.</p>
       <ul class="shop-points">
-        <li>Livraison sur chantier</li>
-        <li>Aucun paiement en ligne</li>
+        <li>Retrait au siège ou livraison</li>
+        <li>Mobile money, carte ou à la réception</li>
         <li>Confirmation par notre équipe</li>
       </ul>
     </div>
@@ -71,6 +72,30 @@
   </div>
 </main>
 
+<dialog class="pdlg" id="pdlg" aria-labelledby="pd-nom">
+  <button class="icon-btn pd-close" type="button" id="pd-close" aria-label="Fermer">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="pd-grid">
+    <div class="pd-img" id="pd-img"></div>
+    <div class="pd-info">
+      <span class="pd-cat" id="pd-cat"></span>
+      <h2 id="pd-nom"></h2>
+      <div class="price" id="pd-prix"></div>
+      <p id="pd-desc"></p>
+      <dl class="pd-facts">
+        <div><dt>Unité de vente</dt><dd id="pd-unite"></dd></div>
+        <div><dt>Référence</dt><dd id="pd-ref"></dd></div>
+        <div><dt>Réception</dt><dd>Retrait au siège ou livraison</dd></div>
+      </dl>
+      <div class="buy">
+        <div class="qty"><button type="button" data-step="-1" aria-label="Diminuer la quantité">−</button><input type="number" min="1" value="1" inputmode="numeric" id="pd-qty" aria-label="Quantité"><button type="button" data-step="1" aria-label="Augmenter la quantité">+</button></div>
+        <button class="btn btn-add" type="button" id="pd-add">Ajouter au panier</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
   <div class="drawer-head">
@@ -83,34 +108,10 @@
   <div class="drawer-body" id="view-cart"></div>
   <div class="drawer-foot" id="foot-cart">
     <div class="total"><span>Total indicatif</span><span id="total">0</span></div>
-    <button class="btn btn-primary no-arrow" id="go-checkout">Passer la commande</button>
-    <p class="form-note">Aucun paiement en ligne. Vous réglez après confirmation.</p>
+    <button class="btn btn-primary" id="go-checkout">Passer la commande</button>
+    <p class="form-note">Retrait au siège ou livraison. Paiement à la réception, par mobile money ou par carte.</p>
   </div>
 
-  <div class="drawer-body" id="view-checkout" hidden>
-    <form class="checkout" id="checkout">
-      <div class="recap" id="recap"></div>
-      <label>Nom complet<input name="nom" required autocomplete="name"></label>
-      <label>Téléphone<input name="tel" type="tel" required autocomplete="tel" placeholder="+243"></label>
-      <label>Adresse de livraison<textarea name="adresse" required style="min-height:80px" placeholder="Avenue, numéro, quartier, commune, ville"></textarea></label>
-      <label>Remarques (facultatif)<textarea name="notes" style="min-height:70px" placeholder="Date souhaitée, accès au chantier…"></textarea></label>
-      <button class="btn btn-primary no-arrow" type="submit" data-via="db" id="send-db">Envoyer la commande</button>
-      <button class="btn btn-wa no-arrow" type="submit" data-via="whatsapp" id="send-wa">Envoyer par WhatsApp</button>
-      <button class="btn btn-outline no-arrow" type="submit" data-via="email" id="send-mail">Envoyer par e-mail</button>
-      <button class="btn btn-outline no-arrow" type="submit" data-via="copie" id="send-copy">Copier la commande</button>
-      <p class="form-note" id="checkout-note"></p>
-      <button class="link-btn" type="button" id="back-cart" style="justify-self:start">← Retour au panier</button>
-    </form>
-  </div>
-
-  <div class="drawer-body" id="view-done" hidden>
-    <div class="done">
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M15 24.500l6 6 12-13"/></svg>
-      <h3>Merci, votre commande est bien reçue</h3>
-      <p>Notre équipe vous rappelle pour confirmer la disponibilité, le prix et la livraison.</p>
-      <button class="btn btn-outline no-arrow" type="button" id="done-close">Continuer mes achats</button>
-    </div>
-  </div>
 </aside>
 
 <div class="toast" id="toast" role="status"></div>
@@ -130,10 +131,10 @@
           <h4>Navigation</h4>
           <ul>
             <li><a href="index.html">Accueil</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="atouts.html">Nos atouts</a></li>
             <li><a href="methode.html">Méthode</a></li>
-            <li><a href="a-propos.html">À propos</a></li>
             <li><a href="equipe.html">Notre équipe</a></li>
             <li><a href="boutique.html">Boutique</a></li>
             <li><a href="contact.html">Contact</a></li>
@@ -156,7 +157,7 @@
     </div>
   </div>
 </footer>
-<script>window.AR_LANG="fr";window.AR_ROOT="";window.AR_T={"noEmail": "L'adresse e-mail de réception n'est pas encore configurée.", "quoteSubject": "Demande de devis", "toFill": "Nom à compléter", "all": "Tous", "onRequest": "Prix sur demande", "add": "Ajouter", "less": "Diminuer la quantité", "more": "Augmenter la quantité", "qty": "Quantité", "noResult": "Aucun produit ne correspond à votre recherche.", "emptyCart": "Votre panier est vide.", "quoteLine": "Sur devis", "plusQuote": " + devis", "remove": "Retirer", "yourCart": "Votre panier", "yourOrder": "Votre commande", "total": "Total indicatif", "added": "Ajouté au panier : ", "sendHint": "Votre commande s'ouvre dans votre messagerie, déjà rédigée : il vous reste à l'envoyer.", "notSetUp": "La réception des commandes n'est pas encore configurée. Vous pouvez copier votre commande et nous la transmettre.", "copied": "Commande copiée", "sending": "Envoi en cours…", "sendError": "L'envoi a échoué. Vérifiez votre connexion et réessayez.", "dbHint": "Votre commande est transmise directement à notre équipe, qui vous rappelle pour la confirmer.", "sentTitle": "Commande envoyée", "quoteSent": "Votre demande a bien été envoyée. Nous vous recontactons rapidement.", "copyPrompt": "Copiez votre commande :"};</script>
+<script>window.AR_LANG="fr";window.AR_ROOT="";window.AR_T={"noEmail": "L'adresse e-mail de réception n'est pas encore configurée.", "quoteSubject": "Demande de devis", "toFill": "Nom à compléter", "all": "Tous", "onRequest": "Prix sur demande", "add": "Ajouter", "less": "Diminuer la quantité", "more": "Augmenter la quantité", "qty": "Quantité", "noResult": "Aucun produit ne correspond à votre recherche.", "emptyCart": "Votre panier est vide.", "quoteLine": "Sur devis", "plusQuote": " + devis", "remove": "Retirer", "yourCart": "Votre panier", "yourOrder": "Votre commande", "total": "Total indicatif", "added": "Ajouté au panier : ", "sendHint": "Votre commande s'ouvre dans votre messagerie, déjà rédigée : il vous reste à l'envoyer.", "notSetUp": "La réception des commandes n'est pas encore configurée. Vous pouvez copier votre commande et nous la transmettre.", "copied": "Commande copiée", "sending": "Envoi en cours…", "sendError": "L'envoi a échoué. Vérifiez votre connexion et réessayez.", "dbHint": "Votre commande est transmise directement à notre équipe, qui vous rappelle pour la confirmer.", "sentTitle": "Commande envoyée", "quoteSent": "Votre demande a bien été envoyée. Nous vous recontactons rapidement.", "free": "Gratuit", "mmPayTo": "Envoyez le montant par {op} au {num}", "mmThenRef": "Indiquez ensuite la référence de la transaction ci-dessous (ou plus tard à notre équipe).", "mmWeCall": "Notre équipe vous communique le numéro de paiement en confirmant la commande.", "doneMm": "Notre équipe confirme la commande dès réception du paiement.", "doneCard": "Notre équipe vous contacte pour le paiement par carte.", "donePickup": "Vous réglez au retrait, à notre siège. Notre équipe vous prévient dès que la commande est prête.", "doneDelivery": "Vous réglez à la livraison. Notre équipe vous appelle pour convenir du créneau.", "errRobot": "La réponse à la vérification anti-robot est incorrecte. Une nouvelle question vous est posée.", "errTooMany": "Trop de commandes envoyées avec ce numéro. Réessayez dans une heure ou appelez-nous.", "errUnavailable": "Ce mode de réception ou de paiement n'est plus disponible. Rechargez la page.", "errAddress": "Indiquez l'adresse de livraison.", "errCart": "Votre panier n'est plus valide. Retournez à la boutique.", "signedInAs": "Connecté en tant que", "guestHint": "Vous commandez sans compte.", "signInLink": "Se connecter ou créer un compte", "showPw": "Afficher le mot de passe", "hidePw": "Masquer le mot de passe", "pwRules": "Le mot de passe ne respecte pas les règles ci-dessus.", "pwDiffer": "Les deux mots de passe ne sont pas identiques.", "badLogin": "Connexion refusée : e-mail ou mot de passe incorrect.", "confirmFirst": "Confirmez d'abord votre adresse avec le lien reçu par e-mail.", "checkMail": "Compte créé. Confirmez votre adresse avec le lien reçu par e-mail, puis connectez-vous.", "signupFailed": "Création du compte impossible :", "saved": "Enregistré.", "noOrders": "Vous n'avez pas encore passé de commande.", "modePickup": "retrait au siège", "modeDelivery": "livraison", "st_nouvelle": "Commande reçue", "st_confirmée": "Commande confirmée", "st_livrée": "Commande livrée", "st_annulée": "Commande annulée", "pay_en attente": "paiement en attente", "pay_payé": "payée", "pay_remboursé": "remboursée", "pay_échoué": "paiement échoué", "chooseProvince": "Choisir une province", "chooseZone": "Choisir une ville ou commune", "zoneFirst": "Choisissez la ville ou commune", "errZone": "Choisissez votre province, puis votre ville ou commune.", "details": "Voir les détails", "adminArea": "Vous êtes administrateur du site.", "adminOpen": "Ouvrir le tableau de bord", "numberOf": "Numéro {op}", "cardNumberOf": "Numéro de carte {op}", "mmIncomplete": "Numéro incomplet : 9 chiffres attendus après +243.", "mmWrongOp": "Ce numéro n'est pas un numéro {op}.", "mmPrefixes": "Préfixes {op} :", "mmValid": "Numéro {op} valide.", "cardIncomplete": "Numéro incomplet.", "cardInvalid": "Numéro de carte invalide.", "cardWrongBrand": "Ce numéro n'est pas celui d'une carte {op}.", "cardFormat": "Expiration : format attendu MM/AA.", "cardExpired": "Carte expirée.", "cardCvv": "CVV : 3 chiffres attendus.", "cardNotStored": "Ces informations ne sont ni enregistrées ni transmises.", "methMm": "mobile money", "methCard": "carte", "onlineOff": "Le paiement par {m} n'est pas encore connecté : la confirmation est désactivée pour ce moyen de paiement. Pour commander dès maintenant, choisissez le paiement à la réception.", "payRulePickup": "Retrait au siège : toute la marchandise est payée en totalité. Aucun frais de livraison.", "payRuleDelivery": "Livraison : la marchandise et les frais de livraison (selon votre province et votre ville ou commune) sont payés en totalité.", "savedAt": "{op}", "copyPrompt": "Copiez votre commande :"};</script>
 <script src="config.js"></script>
 <script src="backend.js"></script>
 <script src="produits.js"></script>

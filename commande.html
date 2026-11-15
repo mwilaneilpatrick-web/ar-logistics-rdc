@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finaliser la commande | AR Logistics RDC</title>
+<meta name="description" content="Finalisez votre commande de matériaux : retrait au siège ou livraison, paiement à la réception, par mobile money ou par carte.">
+<meta property="og:title" content="Finaliser la commande | AR Logistics RDC">
+<meta property="og:description" content="Finalisez votre commande de matériaux : retrait au siège ou livraison, paiement à la réception, par mobile money ou par carte.">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="fr" href="commande.html">
+<link rel="alternate" hreflang="en" href="en/commande.html">
+<link rel="alternate" hreflang="zh-Hans" href="zh/commande.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="AR Logistics RDC — accueil">
+      <img src="assets/logo-mark.png" alt="AR" width="690" height="310"><span class="brand-name">LOGISTICS <em>RDC</em></span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links" id="menu">
+        <li data-menu="a-propos"><a href="a-propos.html">À propos</a></li>
+        <li data-menu="services"><a href="services.html">Services</a></li>
+        <li data-menu="atouts"><a href="atouts.html">Nos atouts</a></li>
+        <li data-menu="methode"><a href="methode.html">Méthode</a></li>
+        <li data-menu="boutique"><a href="boutique.html" aria-current="page">Boutique</a></li>
+        <li data-menu="contact"><a class="btn btn-line no-arrow" href="contact.html">Demander un devis</a></li>
+        <li class="acct"><a href="compte.html" title="Mon compte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Mon compte</span></a></li>
+        <li class="lang" aria-label="Langue"><a href="commande.html" lang="fr" aria-current='true'>FR</a><a href="en/commande.html" lang="en">EN</a><a href="zh/commande.html" lang="zh-Hans">中文</a></li>
+      </ul>
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shop-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Accueil</a> / <a href="boutique.html">Boutique</a> / Finaliser la commande</div>
+      <h1>Finaliser la commande</h1>
+      <p>Choisissez la réception et le paiement, puis confirmez.</p>
+    </div>
+  </div>
+  <section class="last">
+    <div class="wrap">
+      <div id="co-empty" class="co-vide" hidden>
+        <p>Votre panier est vide.</p>
+        <a class="btn btn-primary" href="boutique.html">Retour à la boutique</a>
+      </div>
+
+      <div class="checkout-grid" id="co-main">
+        <form id="order" class="co-form">
+          <fieldset class="co-box">
+            <legend>1. Vos coordonnées</legend>
+            <p class="form-note" id="co-account"></p>
+            <div class="known" id="known" hidden>
+              <div><b id="known-nom"></b><span id="known-tel"></span><span id="known-mail"></span></div>
+              <button class="link-btn" type="button" id="known-out">Ce n'est pas vous ? Se déconnecter</button>
+            </div>
+            <div id="guest-fields" class="co-grid">
+            <div class="field-row">
+              <label>Nom complet ou société<input name="nom" required autocomplete="name"></label>
+              <label>Téléphone<input name="tel" type="tel" required autocomplete="tel" placeholder="+243"></label>
+            </div>
+            <label>E-mail (facultatif)<input name="email" type="email" autocomplete="email"></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="co-box">
+            <legend>2. Réception</legend>
+            <label class="opt"><input type="radio" name="mode" value="retrait"><span><b>Retrait au siège</b><small id="pickup-addr"></small></span><em>Gratuit</em></label>
+            <label class="opt"><input type="radio" name="mode" value="livraison"><span><b>Livraison</b><small>Frais selon votre zone</small></span><em id="ship-fee"></em></label>
+            <div id="ship-fields" class="sub-fields" hidden>
+              <div id="addr-choice" class="co-grid" hidden>
+                <label class="opt"><input type="radio" name="adresse_choix" value="enregistree" checked><span><b>À l'adresse enregistrée</b><small id="saved-addr"></small></span></label>
+                <label class="opt"><input type="radio" name="adresse_choix" value="autre"><span><b>À une autre adresse</b><small>Précisez la province et la ville ou commune</small></span></label>
+              </div>
+              <div id="addr-fields" class="co-grid">
+              <div class="field-row" id="zone-field">
+                <label>Province<select name="province_id"></select></label>
+                <label>Ville ou commune<select name="zone_id"></select></label>
+              </div>
+              <label>Adresse de livraison<textarea name="adresse" style="min-height:80px" placeholder="Avenue, numéro, quartier, commune, ville"></textarea></label>
+                          </div>
+            </div>
+            <label>Remarques (facultatif)<textarea name="notes" style="min-height:70px" placeholder="Date souhaitée, accès au chantier…"></textarea></label>
+          </fieldset>
+
+          <fieldset class="co-box">
+            <legend>3. Paiement</legend>
+            <label class="opt"><input type="radio" name="paiement_methode" value="reception"><span><b>Paiement à la réception</b><small>En espèces, au retrait ou à la livraison</small></span></label>
+            <label class="opt"><input type="radio" name="paiement_methode" value="mobile_money"><span><b>Mobile money</b><small>M-Pesa · Orange Money · Airtel Money · Afrimoney</small></span><span class="logos" data-logos="mm"></span></label>
+            <div id="mm-fields" class="sub-fields" hidden>
+              <p class="lbl">Choisissez votre opérateur</p>
+              <div class="picker" id="mm-picker" role="radiogroup" aria-label="Opérateur mobile money"></div>
+              <input type="hidden" name="paiement_operateur">
+              <label><span id="mm-label">Numéro mobile money</span>
+                <span class="tel-in"><span>+243</span><input name="paiement_numero" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="81 000 0000" aria-describedby="mm-hint"></span></label>
+              <p class="hint" id="mm-hint"></p>
+            </div>
+            <label class="opt"><input type="radio" name="paiement_methode" value="carte"><span><b>Carte bancaire</b><small>Visa · Mastercard</small></span><span class="logos" data-logos="card"></span></label>
+            <div id="card-fields" class="sub-fields" hidden>
+              <p class="lbl">Type de carte</p>
+              <div class="picker" id="card-picker" role="radiogroup" aria-label="Type de carte"></div>
+              <!-- Ces champs n'ont volontairement pas d'attribut « name » : rien de ce qui y est saisi n'est enregistré ni envoyé. -->
+              <label>Nom sur la carte<input id="card-name" autocomplete="cc-name" maxlength="60"></label>
+              <label><span id="card-num-label">Numéro de carte</span><input id="card-number" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000"></label>
+              <p class="hint" id="card-number-hint"></p>
+              <div class="field-row">
+                <label>Expiration<input id="card-expiry" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA"></label>
+                <label>CVV<input id="card-cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="3" placeholder="•••"></label>
+              </div>
+              <p class="hint" id="card-other-hint"></p>
+            </div>
+            <p class="pay-info" id="online-off" role="status" hidden></p>
+          </fieldset>
+
+          <fieldset class="co-box">
+            <legend>4. Vérification</legend>
+            <label class="robot">Vérification anti-robot : combien font <b data-defi-q>…</b> ?<input name="defi_reponse" inputmode="numeric" pattern="[0-9]*" required autocomplete="off"></label>
+        <div class="piege" aria-hidden="true"><label>Site web<input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+          </fieldset>
+
+          <button class="btn btn-primary" type="submit">Confirmer la commande</button>
+          <p class="form-note" id="co-note"></p>
+        </form>
+
+        <aside class="co-sum" id="co-sum">
+          <h2>Votre commande</h2>
+          <div class="sum-lines" id="sum-lines"></div>
+          <div class="sum-row"><span>Sous-total</span><span id="sum-sub"></span></div>
+          <div class="sum-row"><span>Réception</span><span id="sum-ship"></span></div>
+          <div class="sum-row" id="row-vat"><span>Taxe (TVA) <span id="sum-vat-rate"></span></span><span id="sum-vat"></span></div>
+          <div class="sum-row total"><span>Total</span><span id="sum-total"></span></div>
+          <p class="pay-rule" id="pay-rule"></p>
+          <p class="form-note">Le montant définitif est confirmé par notre équipe.</p>
+          <a class="more" href="boutique.html">Modifier le panier</a>
+        </aside>
+      </div>
+
+      <div class="done co-done" id="co-done" hidden>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M15 24.500l6 6 12-13"/></svg>
+        <h2>Merci, votre commande est bien reçue</h2>
+        <p>Numéro de commande : <b id="done-num"></b> · Total : <b id="done-total"></b></p>
+        <p id="done-pay"></p>
+        <a class="btn btn-line" href="boutique.html">Continuer mes achats</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="assets/logo-mark.png" alt="AR Logistics RDC" width="690" height="310">
+          <div class="slogan">La logistique,<b>en confiance</b></div>
+        </div>
+        <p style="max-width:30em">Logistique, transport et import-export depuis Lubumbashi, République Démocratique du Congo.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="atouts.html">Nos atouts</a></li>
+            <li><a href="methode.html">Méthode</a></li>
+            <li><a href="equipe.html">Notre équipe</a></li>
+            <li><a href="boutique.html">Boutique</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Mentions légales</h4>
+          <ul>
+            <li>AR Logistics RDC SARL</li>
+            <li>RCCM : CD/LSH/RCCM/25-B-01343</li>
+            <li>N° Impôt : A2540891A</li>
+            <li>23, av. Polytechnique, Q/CRAA, Lubumbashi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> AR Logistics RDC SARL. Tous droits réservés.</span>
+      <span>Powered by <a class="credit" href="https://www.cintechx.com/" target="_blank" rel="noopener">CIN TechX</a></span>
+    </div>
+  </div>
+</footer>
+<script>window.AR_LANG="fr";window.AR_ROOT="";window.AR_T={"noEmail": "L'adresse e-mail de réception n'est pas encore configurée.", "quoteSubject": "Demande de devis", "toFill": "Nom à compléter", "all": "Tous", "onRequest": "Prix sur demande", "add": "Ajouter", "less": "Diminuer la quantité", "more": "Augmenter la quantité", "qty": "Quantité", "noResult": "Aucun produit ne correspond à votre recherche.", "emptyCart": "Votre panier est vide.", "quoteLine": "Sur devis", "plusQuote": " + devis", "remove": "Retirer", "yourCart": "Votre panier", "yourOrder": "Votre commande", "total": "Total indicatif", "added": "Ajouté au panier : ", "sendHint": "Votre commande s'ouvre dans votre messagerie, déjà rédigée : il vous reste à l'envoyer.", "notSetUp": "La réception des commandes n'est pas encore configurée. Vous pouvez copier votre commande et nous la transmettre.", "copied": "Commande copiée", "sending": "Envoi en cours…", "sendError": "L'envoi a échoué. Vérifiez votre connexion et réessayez.", "dbHint": "Votre commande est transmise directement à notre équipe, qui vous rappelle pour la confirmer.", "sentTitle": "Commande envoyée", "quoteSent": "Votre demande a bien été envoyée. Nous vous recontactons rapidement.", "free": "Gratuit", "mmPayTo": "Envoyez le montant par {op} au {num}", "mmThenRef": "Indiquez ensuite la référence de la transaction ci-dessous (ou plus tard à notre équipe).", "mmWeCall": "Notre équipe vous communique le numéro de paiement en confirmant la commande.", "doneMm": "Notre équipe confirme la commande dès réception du paiement.", "doneCard": "Notre équipe vous contacte pour le paiement par carte.", "donePickup": "Vous réglez au retrait, à notre siège. Notre équipe vous prévient dès que la commande est prête.", "doneDelivery": "Vous réglez à la livraison. Notre équipe vous appelle pour convenir du créneau.", "errRobot": "La réponse à la vérification anti-robot est incorrecte. Une nouvelle question vous est posée.", "errTooMany": "Trop de commandes envoyées avec ce numéro. Réessayez dans une heure ou appelez-nous.", "errUnavailable": "Ce mode de réception ou de paiement n'est plus disponible. Rechargez la page.", "errAddress": "Indiquez l'adresse de livraison.", "errCart": "Votre panier n'est plus valide. Retournez à la boutique.", "signedInAs": "Connecté en tant que", "guestHint": "Vous commandez sans compte.", "signInLink": "Se connecter ou créer un compte", "showPw": "Afficher le mot de passe", "hidePw": "Masquer le mot de passe", "pwRules": "Le mot de passe ne respecte pas les règles ci-dessus.", "pwDiffer": "Les deux mots de passe ne sont pas identiques.", "badLogin": "Connexion refusée : e-mail ou mot de passe incorrect.", "confirmFirst": "Confirmez d'abord votre adresse avec le lien reçu par e-mail.", "checkMail": "Compte créé. Confirmez votre adresse avec le lien reçu par e-mail, puis connectez-vous.", "signupFailed": "Création du compte impossible :", "saved": "Enregistré.", "noOrders": "Vous n'avez pas encore passé de commande.", "modePickup": "retrait au siège", "modeDelivery": "livraison", "st_nouvelle": "Commande reçue", "st_confirmée": "Commande confirmée", "st_livrée": "Commande livrée", "st_annulée": "Commande annulée", "pay_en attente": "paiement en attente", "pay_payé": "payée", "pay_remboursé": "remboursée", "pay_échoué": "paiement échoué", "chooseProvince": "Choisir une province", "chooseZone": "Choisir une ville ou commune", "zoneFirst": "Choisissez la ville ou commune", "errZone": "Choisissez votre province, puis votre ville ou commune.", "details": "Voir les détails", "adminArea": "Vous êtes administrateur du site.", "adminOpen": "Ouvrir le tableau de bord", "numberOf": "Numéro {op}", "cardNumberOf": "Numéro de carte {op}", "mmIncomplete": "Numéro incomplet : 9 chiffres attendus après +243.", "mmWrongOp": "Ce numéro n'est pas un numéro {op}.", "mmPrefixes": "Préfixes {op} :", "mmValid": "Numéro {op} valide.", "cardIncomplete": "Numéro incomplet.", "cardInvalid": "Numéro de carte invalide.", "cardWrongBrand": "Ce numéro n'est pas celui d'une carte {op}.", "cardFormat": "Expiration : format attendu MM/AA.", "cardExpired": "Carte expirée.", "cardCvv": "CVV : 3 chiffres attendus.", "cardNotStored": "Ces informations ne sont ni enregistrées ni transmises.", "methMm": "mobile money", "methCard": "carte", "onlineOff": "Le paiement par {m} n'est pas encore connecté : la confirmation est désactivée pour ce moyen de paiement. Pour commander dès maintenant, choisissez le paiement à la réception.", "payRulePickup": "Retrait au siège : toute la marchandise est payée en totalité. Aucun frais de livraison.", "payRuleDelivery": "Livraison : la marchandise et les frais de livraison (selon votre province et votre ville ou commune) sont payés en totalité.", "savedAt": "{op}", "copyPrompt": "Copiez votre commande :"};</script>
+<script src="config.js"></script>
+<script src="backend.js"></script>
+<script src="produits.js"></script>
+<script src="commande.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

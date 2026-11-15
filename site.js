@@ -18,6 +18,22 @@
     $("c-mail").replaceChildren(m);
   }
 
+  // Ordre du menu : réglé dans l'administration (mémorisé pour éviter tout saut à l'affichage)
+  const menuEl = $("menu");
+  function ordonner(ordre) {
+    if (!Array.isArray(ordre) || !menuEl) return;
+    const fin = menuEl.querySelector(".acct");
+    ordre.forEach(cle => { const li = menuEl.querySelector('[data-menu="' + cle + '"]'); if (li) menuEl.insertBefore(li, fin); });
+  }
+  try { ordonner(JSON.parse(localStorage.getItem("ar-menu"))); } catch (e) {}
+  if (DB.actif && menuEl) DB.lister("reglages", "select=menu,contact_telephone,contact_whatsapp,contact_email").then(r => {
+    const g = r && r[0]; if (!g) return;
+    if (g.menu) { ordonner(g.menu); try { localStorage.setItem("ar-menu", JSON.stringify(g.menu)); } catch (e) {} }
+    // Coordonnées réglées dans l'administration (elles priment sur config.js)
+    if (g.contact_telephone && $("c-tel")) { const a = document.createElement("a"); a.href = "tel:" + g.contact_telephone.replace(/[^+\d]/g, ""); a.textContent = g.contact_telephone; $("c-tel").replaceChildren(a); }
+    if (g.contact_email && $("c-mail")) { const a = document.createElement("a"); a.href = "mailto:" + g.contact_email; a.textContent = g.contact_email; $("c-mail").replaceChildren(a); }
+  }).catch(() => {});
+
   // En-tête : transparent sur le visuel d'accueil, blanc dès qu'on défile
   const header = document.querySelector("header.site");
   const surDefilement = () => header.classList.toggle("scrolled", window.scrollY > 40);
@@ -84,6 +100,7 @@
 
   // Formulaire de devis : enregistré dans la base ; à défaut, ouvre la messagerie
   const devis = $("devis");
+  if (devis && DB.actif) DB.poserDefi(devis).catch(() => {});
   if (devis) devis.addEventListener("submit", async e => {
     e.preventDefault();
     const note = $("form-note"), d = new FormData(devis), bouton = devis.querySelector("button[type=submit]");
@@ -91,9 +108,12 @@
     if (DB.actif) {
       bouton.disabled = true; note.textContent = TXT.sending || "Envoi en cours…";
       try {
-        await DB.ajouter("devis", { nom: d.get("nom"), societe: d.get("societe") || null, tel: d.get("tel"), service: d.get("service"), message: d.get("message"), langue: LANG });
+        await DB.rpc("envoyer_devis", Object.assign({ nom: d.get("nom"), societe: d.get("societe"), tel: d.get("tel"), service: d.get("service"), message: d.get("message"), langue: LANG }, DB.defi(devis)));
         devis.reset(); note.textContent = TXT.quoteSent || "Votre demande a bien été envoyée. Nous vous recontactons rapidement."; note.style.color = "#17924b";
-      } catch (err) { note.textContent = TXT.sendError || "L'envoi a échoué. Réessayez dans un instant."; note.style.color = "#b81f17"; }
+      } catch (err) {
+        note.textContent = /ANTIROBOT/.test(err.message) ? (TXT.errRobot || "Vérification anti-robot incorrecte.") : (TXT.sendError || "L'envoi a échoué. Réessayez dans un instant."); note.style.color = "#b81f17";
+      }
+      DB.poserDefi(devis).catch(() => {});   // une question ne sert qu'une fois
       bouton.disabled = false;
       return;
     }

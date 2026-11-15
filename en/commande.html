@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | AR Logistics RDC</title>
+<meta name="description" content="Complete your building-materials order: collection or delivery, pay on receipt, by mobile money or by card.">
+<meta property="og:title" content="Checkout | AR Logistics RDC">
+<meta property="og:description" content="Complete your building-materials order: collection or delivery, pay on receipt, by mobile money or by card.">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="fr" href="../commande.html">
+<link rel="alternate" hreflang="en" href="../en/commande.html">
+<link rel="alternate" hreflang="zh-Hans" href="../zh/commande.html">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="AR Logistics RDC — home">
+      <img src="../assets/logo-mark.png" alt="AR" width="690" height="310"><span class="brand-name">LOGISTICS <em>RDC</em></span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links" id="menu">
+        <li data-menu="a-propos"><a href="a-propos.html">About us</a></li>
+        <li data-menu="services"><a href="services.html">Services</a></li>
+        <li data-menu="atouts"><a href="atouts.html">Our strengths</a></li>
+        <li data-menu="methode"><a href="methode.html">How we work</a></li>
+        <li data-menu="boutique"><a href="boutique.html" aria-current="page">Shop</a></li>
+        <li data-menu="contact"><a class="btn btn-line no-arrow" href="contact.html">Request a quote</a></li>
+        <li class="acct"><a href="compte.html" title="My account"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>My account</span></a></li>
+        <li class="lang" aria-label="Language"><a href="../commande.html" lang="fr">FR</a><a href="../en/commande.html" lang="en" aria-current='true'>EN</a><a href="../zh/commande.html" lang="zh-Hans">中文</a></li>
+      </ul>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shop-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Home</a> / <a href="boutique.html">Shop</a> / Checkout</div>
+      <h1>Checkout</h1>
+      <p>Choose collection and payment, then confirm.</p>
+    </div>
+  </div>
+  <section class="last">
+    <div class="wrap">
+      <div id="co-empty" class="co-vide" hidden>
+        <p>Your cart is empty.</p>
+        <a class="btn btn-primary" href="boutique.html">Back to the shop</a>
+      </div>
+
+      <div class="checkout-grid" id="co-main">
+        <form id="order" class="co-form">
+          <fieldset class="co-box">
+            <legend>1. Your details</legend>
+            <p class="form-note" id="co-account"></p>
+            <div class="known" id="known" hidden>
+              <div><b id="known-nom"></b><span id="known-tel"></span><span id="known-mail"></span></div>
+              <button class="link-btn" type="button" id="known-out">Not you? Sign out</button>
+            </div>
+            <div id="guest-fields" class="co-grid">
+            <div class="field-row">
+              <label>Full name or company<input name="nom" required autocomplete="name"></label>
+              <label>Phone<input name="tel" type="tel" required autocomplete="tel" placeholder="+243"></label>
+            </div>
+            <label>E-mail (optional)<input name="email" type="email" autocomplete="email"></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="co-box">
+            <legend>2. Collection or delivery</legend>
+            <label class="opt"><input type="radio" name="mode" value="retrait"><span><b>Collection at our head office</b><small id="pickup-addr"></small></span><em>Free</em></label>
+            <label class="opt"><input type="radio" name="mode" value="livraison"><span><b>Delivery</b><small>Fee depends on your zone</small></span><em id="ship-fee"></em></label>
+            <div id="ship-fields" class="sub-fields" hidden>
+              <div id="addr-choice" class="co-grid" hidden>
+                <label class="opt"><input type="radio" name="adresse_choix" value="enregistree" checked><span><b>To my saved address</b><small id="saved-addr"></small></span></label>
+                <label class="opt"><input type="radio" name="adresse_choix" value="autre"><span><b>To another address</b><small>Specify the province and the city or commune</small></span></label>
+              </div>
+              <div id="addr-fields" class="co-grid">
+              <div class="field-row" id="zone-field">
+                <label>Province<select name="province_id"></select></label>
+                <label>City or commune<select name="zone_id"></select></label>
+              </div>
+              <label>Delivery address<textarea name="adresse" style="min-height:80px" placeholder="Avenue, number, district, commune, city"></textarea></label>
+                          </div>
+            </div>
+            <label>Notes (optional)<textarea name="notes" style="min-height:70px" placeholder="Preferred date, site access…"></textarea></label>
+          </fieldset>
+
+          <fieldset class="co-box">
+            <legend>3. Payment</legend>
+            <label class="opt"><input type="radio" name="paiement_methode" value="reception"><span><b>Pay on receipt</b><small>In cash, on collection or delivery</small></span></label>
+            <label class="opt"><input type="radio" name="paiement_methode" value="mobile_money"><span><b>Mobile money</b><small>M-Pesa · Orange Money · Airtel Money · Afrimoney</small></span><span class="logos" data-logos="mm"></span></label>
+            <div id="mm-fields" class="sub-fields" hidden>
+              <p class="lbl">Choose your operator</p>
+              <div class="picker" id="mm-picker" role="radiogroup" aria-label="Mobile money operator"></div>
+              <input type="hidden" name="paiement_operateur">
+              <label><span id="mm-label">Mobile money number</span>
+                <span class="tel-in"><span>+243</span><input name="paiement_numero" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="81 000 0000" aria-describedby="mm-hint"></span></label>
+              <p class="hint" id="mm-hint"></p>
+            </div>
+            <label class="opt"><input type="radio" name="paiement_methode" value="carte"><span><b>Bank card</b><small>Visa · Mastercard</small></span><span class="logos" data-logos="card"></span></label>
+            <div id="card-fields" class="sub-fields" hidden>
+              <p class="lbl">Card type</p>
+              <div class="picker" id="card-picker" role="radiogroup" aria-label="Card type"></div>
+              <!-- Ces champs n'ont volontairement pas d'attribut « name » : rien de ce qui y est saisi n'est enregistré ni envoyé. -->
+              <label>Name on card<input id="card-name" autocomplete="cc-name" maxlength="60"></label>
+              <label><span id="card-num-label">Card number</span><input id="card-number" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000"></label>
+              <p class="hint" id="card-number-hint"></p>
+              <div class="field-row">
+                <label>Expiry<input id="card-expiry" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY"></label>
+                <label>CVV<input id="card-cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="3" placeholder="•••"></label>
+              </div>
+              <p class="hint" id="card-other-hint"></p>
+            </div>
+            <p class="pay-info" id="online-off" role="status" hidden></p>
+          </fieldset>
+
+          <fieldset class="co-box">
+            <legend>4. Verification</legend>
+            <label class="robot">Anti-robot check: what is <b data-defi-q>…</b> ?<input name="defi_reponse" inputmode="numeric" pattern="[0-9]*" required autocomplete="off"></label>
+        <div class="piege" aria-hidden="true"><label>Site web<input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+          </fieldset>
+
+          <button class="btn btn-primary" type="submit">Confirm order</button>
+          <p class="form-note" id="co-note"></p>
+        </form>
+
+        <aside class="co-sum" id="co-sum">
+          <h2>Your order</h2>
+          <div class="sum-lines" id="sum-lines"></div>
+          <div class="sum-row"><span>Subtotal</span><span id="sum-sub"></span></div>
+          <div class="sum-row"><span>Collection / delivery</span><span id="sum-ship"></span></div>
+          <div class="sum-row" id="row-vat"><span>Tax (VAT) <span id="sum-vat-rate"></span></span><span id="sum-vat"></span></div>
+          <div class="sum-row total"><span>Total</span><span id="sum-total"></span></div>
+          <p class="pay-rule" id="pay-rule"></p>
+          <p class="form-note">The final amount is confirmed by our team.</p>
+          <a class="more" href="boutique.html">Edit cart</a>
+        </aside>
+      </div>
+
+      <div class="done co-done" id="co-done" hidden>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M15 24.500l6 6 12-13"/></svg>
+        <h2>Thank you, we have received your order</h2>
+        <p>Order number : <b id="done-num"></b> · Total : <b id="done-total"></b></p>
+        <p id="done-pay"></p>
+        <a class="btn btn-line" href="boutique.html">Continue shopping</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="../assets/logo-mark.png" alt="AR Logistics RDC" width="690" height="310">
+          <div class="slogan">Logistics<b>you can trust</b></div>
+        </div>
+        <p style="max-width:30em">Logistics, transport and import-export from Lubumbashi, Democratic Republic of the Congo.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="a-propos.html">About us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="atouts.html">Our strengths</a></li>
+            <li><a href="methode.html">How we work</a></li>
+            <li><a href="equipe.html">Our team</a></li>
+            <li><a href="boutique.html">Shop</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal information</h4>
+          <ul>
+            <li>AR Logistics RDC SARL</li>
+            <li>RCCM : CD/LSH/RCCM/25-B-01343</li>
+            <li>Tax ID : A2540891A</li>
+            <li>23, av. Polytechnique, Q/CRAA, Lubumbashi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> AR Logistics RDC SARL. All rights reserved.</span>
+      <span>Powered by <a class="credit" href="https://www.cintechx.com/" target="_blank" rel="noopener">CIN TechX</a></span>
+    </div>
+  </div>
+</footer>
+<script>window.AR_LANG="en";window.AR_ROOT="../";window.AR_T={"noEmail": "The receiving e-mail address has not been set up yet.", "quoteSubject": "Quote request", "toFill": "Name to be added", "all": "All", "onRequest": "Price on request", "add": "Add", "less": "Decrease quantity", "more": "Increase quantity", "qty": "Quantity", "noResult": "No product matches your search.", "emptyCart": "Your cart is empty.", "quoteLine": "On quote", "plusQuote": " + quote", "remove": "Remove", "yourCart": "Your cart", "yourOrder": "Your order", "total": "Estimated total", "added": "Added to cart: ", "sendHint": "Your order opens in your messaging app, already written: you just have to send it.", "notSetUp": "Order reception has not been set up yet. You can copy your order and send it to us.", "copied": "Order copied", "sending": "Sending…", "sendError": "Sending failed. Check your connection and try again.", "dbHint": "Your order goes straight to our team, who will call you back to confirm it.", "sentTitle": "Order sent", "quoteSent": "Your request has been sent. We will get back to you shortly.", "free": "Free", "mmPayTo": "Send the amount by {op} to {num}", "mmThenRef": "Then enter the transaction reference below (or give it to our team later).", "mmWeCall": "Our team will give you the payment number when confirming the order.", "doneMm": "Our team confirms the order as soon as payment is received.", "doneCard": "Our team will contact you for the card payment.", "donePickup": "You pay on collection at our head office. Our team will let you know as soon as the order is ready.", "doneDelivery": "You pay on delivery. Our team will call you to agree on a time.", "errRobot": "The anti-robot answer is incorrect. A new question has been set.", "errTooMany": "Too many orders sent with this number. Try again in an hour or call us.", "errUnavailable": "This collection or payment option is no longer available. Please reload the page.", "errAddress": "Please enter the delivery address.", "errCart": "Your cart is no longer valid. Please go back to the shop.", "signedInAs": "Signed in as", "guestHint": "You are ordering as a guest.", "signInLink": "Sign in or create an account", "showPw": "Show password", "hidePw": "Hide password", "pwRules": "The password does not meet the rules above.", "pwDiffer": "The two passwords do not match.", "badLogin": "Sign-in refused: wrong e-mail or password.", "confirmFirst": "Please confirm your address first using the link sent by e-mail.", "checkMail": "Account created. Confirm your address with the link sent by e-mail, then sign in.", "signupFailed": "Could not create the account:", "saved": "Saved.", "noOrders": "You have not placed any orders yet.", "modePickup": "collection at head office", "modeDelivery": "delivery", "st_nouvelle": "Order received", "st_confirmée": "Order confirmed", "st_livrée": "Order delivered", "st_annulée": "Order cancelled", "pay_en attente": "payment pending", "pay_payé": "paid", "pay_remboursé": "refunded", "pay_échoué": "payment failed", "chooseProvince": "Choose a province", "chooseZone": "Choose a city or commune", "zoneFirst": "Choose the city or commune", "errZone": "Please choose your province, then your city or commune.", "details": "View details", "adminArea": "You are an administrator of this site.", "adminOpen": "Open the dashboard", "numberOf": "{op} number", "cardNumberOf": "{op} card number", "mmIncomplete": "Incomplete number: 9 digits expected after +243.", "mmWrongOp": "This is not a {op} number.", "mmPrefixes": "{op} prefixes:", "mmValid": "Valid {op} number.", "cardIncomplete": "Incomplete number.", "cardInvalid": "Invalid card number.", "cardWrongBrand": "This is not a {op} card number.", "cardFormat": "Expiry: expected format MM/YY.", "cardExpired": "Card expired.", "cardCvv": "CVV: 3 digits expected.", "cardNotStored": "These details are neither stored nor transmitted.", "methMm": "mobile money", "methCard": "card", "onlineOff": "Payment by {m} is not connected yet: confirmation is disabled for this payment method. To order now, choose pay on receipt.", "payRulePickup": "Collection at head office: all the goods are paid in full. No delivery fee.", "payRuleDelivery": "Delivery: the goods and the delivery fee (depending on your province and city or commune) are paid in full.", "savedAt": "{op}", "copyPrompt": "Copy your order:"};</script>
+<script src="../config.js"></script>
+<script src="../backend.js"></script>
+<script src="../produits.js"></script>
+<script src="../commande.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

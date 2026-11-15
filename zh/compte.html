@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的账户 | AR Logistics RDC</title>
+<meta name="description" content="注册 AR Logistics RDC 客户账户（个人或企业），并跟踪您的订单。">
+<meta property="og:title" content="我的账户 | AR Logistics RDC">
+<meta property="og:description" content="注册 AR Logistics RDC 客户账户（个人或企业），并跟踪您的订单。">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="fr" href="../compte.html">
+<link rel="alternate" hreflang="en" href="../en/compte.html">
+<link rel="alternate" hreflang="zh-Hans" href="../zh/compte.html">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="AR Logistics RDC — 首页">
+      <img src="../assets/logo-mark.png" alt="AR" width="690" height="310"><span class="brand-name">LOGISTICS <em>RDC</em></span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links" id="menu">
+        <li data-menu="a-propos"><a href="a-propos.html">关于我们</a></li>
+        <li data-menu="services"><a href="services.html">服务</a></li>
+        <li data-menu="atouts"><a href="atouts.html">我们的优势</a></li>
+        <li data-menu="methode"><a href="methode.html">工作流程</a></li>
+        <li data-menu="boutique"><a href="boutique.html">商城</a></li>
+        <li data-menu="contact"><a class="btn btn-line no-arrow" href="contact.html">获取报价</a></li>
+        <li class="acct"><a href="compte.html" aria-current="page" title="我的账户"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>我的账户</span></a></li>
+        <li class="lang" aria-label="语言"><a href="../compte.html" lang="fr">FR</a><a href="../en/compte.html" lang="en">EN</a><a href="../zh/compte.html" lang="zh-Hans" aria-current='true'>中文</a></li>
+      </ul>
+      <button class="menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shop-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">首页</a> / 我的账户</div>
+      <h1>我的账户</h1>
+      <p>个人与企业客户：下单更快捷，订单可追踪。</p>
+    </div>
+  </div>
+  <section class="last">
+    <div class="wrap">
+
+      <div class="acc-box" id="acc-login">
+        <form class="card-form" id="login-form">
+          <h2>登录</h2>
+          <label>邮箱<input name="email" type="email" required autocomplete="username"></label>
+          <label>密码<span class="pw"><input name="password" type="password" required autocomplete="current-password"></span></label>
+          <button class="btn btn-primary no-arrow" type="submit">登录</button>
+          <p class="form-note msg" id="login-msg" role="alert"></p>
+          <p class="form-note">还没有账户？ <button class="link-btn" type="button" data-go="acc-signup">注册账户</button></p>
+        </form>
+      </div>
+
+      <div class="acc-box wide" id="acc-signup" hidden>
+        <form class="card-form" id="signup-form">
+          <h2>注册账户</h2>
+          <div class="seg">
+          <label><input type="radio" name="type" value="physique" checked><span>个人</span></label>
+          <label><input type="radio" name="type" value="morale"><span>企业</span></label>
+        </div>
+        <label data-morale hidden>公司名称<input name="societe" autocomplete="organization"></label>
+        <div class="field-row" data-morale hidden>
+          <label>RCCM<input name="rccm"></label>
+          <label>国家识别号（Id. Nat.）<input name="id_nat"></label>
+        </div>
+        <label data-morale hidden>税号<input name="numero_impot"></label>
+        <div class="field-row">
+          <label>姓名<input name="nom" required autocomplete="name"></label>
+          <label>电话<input name="telephone" type="tel" required autocomplete="tel" placeholder="+243"></label>
+        </div>
+        <label>地址<input name="adresse" autocomplete="street-address"></label>
+        <div class="field-row">
+          <label>省份<select name="province_id"></select></label>
+          <label>城市或市镇<select name="zone_id"></select></label>
+        </div>
+          <label>邮箱<input name="email" type="email" required autocomplete="username"></label>
+          <div class="field-row">
+            <label>密码<span class="pw"><input name="password" type="password" required autocomplete="new-password" data-regles></span></label>
+            <label>确认密码<span class="pw"><input name="confirm" type="password" required autocomplete="new-password"></span></label>
+          </div>
+          <ul class="regles"><li>至少 8 个字符</li><li>至少一个大写字母</li><li>至少一个特殊字符（如 ! @ # ?）</li></ul>
+          <button class="btn btn-primary no-arrow" type="submit">创建账户</button>
+          <p class="form-note msg" id="signup-msg" role="alert"></p>
+          <p class="form-note">已有账户？ <button class="link-btn" type="button" data-go="acc-login">登录</button></p>
+        </form>
+      </div>
+
+      <div id="acc-home" hidden>
+        <div class="acc-head">
+          <p>当前登录： <b id="acc-mail"></b></p>
+          <button class="btn btn-line no-arrow" type="button" id="acc-logout">退出登录</button>
+        </div>
+        <p class="notice" id="acc-suspended" hidden>您的账户已被暂停，请联系我们了解详情。</p>
+        <div class="acc-grid">
+          <div>
+            <h2 class="acc-title">我的订单</h2>
+            <div id="acc-orders"></div>
+            <a class="btn btn-primary" href="boutique.html" style="margin-top:22px">前往商城</a>
+          </div>
+          <div>
+            <form class="card-form" id="profile-form">
+              <h2>我的信息</h2>
+              <div class="seg">
+          <label><input type="radio" name="type" value="physique" checked><span>个人</span></label>
+          <label><input type="radio" name="type" value="morale"><span>企业</span></label>
+        </div>
+        <label data-morale hidden>公司名称<input name="societe" autocomplete="organization"></label>
+        <div class="field-row" data-morale hidden>
+          <label>RCCM<input name="rccm"></label>
+          <label>国家识别号（Id. Nat.）<input name="id_nat"></label>
+        </div>
+        <label data-morale hidden>税号<input name="numero_impot"></label>
+        <div class="field-row">
+          <label>姓名<input name="nom" required autocomplete="name"></label>
+          <label>电话<input name="telephone" type="tel" required autocomplete="tel" placeholder="+243"></label>
+        </div>
+        <label>地址<input name="adresse" autocomplete="street-address"></label>
+        <div class="field-row">
+          <label>省份<select name="province_id"></select></label>
+          <label>城市或市镇<select name="zone_id"></select></label>
+        </div>
+              <button class="btn btn-primary no-arrow" type="submit">保存</button>
+              <p class="form-note msg" id="profile-msg" role="status"></p>
+            </form>
+            <form class="card-form" id="pw-form" style="margin-top:22px">
+              <h2>修改密码</h2>
+              <label>新密码<span class="pw"><input name="password" type="password" required autocomplete="new-password" data-regles></span></label>
+              <label>确认密码<span class="pw"><input name="confirm" type="password" required autocomplete="new-password"></span></label>
+              <ul class="regles"><li>至少 8 个字符</li><li>至少一个大写字母</li><li>至少一个特殊字符（如 ! @ # ?）</li></ul>
+              <button class="btn btn-line no-arrow" type="submit">修改密码</button>
+              <p class="form-note msg" id="pw-msg" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="../assets/logo-mark.png" alt="AR Logistics RDC" width="690" height="310">
+          <div class="slogan">值得信赖的<b>物流伙伴</b></div>
+        </div>
+        <p style="max-width:30em">立足刚果民主共和国卢本巴希，提供物流、运输及进出口服务。</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>网站导航</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="a-propos.html">关于我们</a></li>
+            <li><a href="services.html">服务</a></li>
+            <li><a href="atouts.html">我们的优势</a></li>
+            <li><a href="methode.html">工作流程</a></li>
+            <li><a href="equipe.html">我们的团队</a></li>
+            <li><a href="boutique.html">商城</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>法律信息</h4>
+          <ul>
+            <li>AR Logistics RDC SARL</li>
+            <li>RCCM : CD/LSH/RCCM/25-B-01343</li>
+            <li>税号 : A2540891A</li>
+            <li>23, av. Polytechnique, Q/CRAA, Lubumbashi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> AR Logistics RDC SARL. 版权所有。</span>
+      <span>技术支持： <a class="credit" href="https://www.cintechx.com/" target="_blank" rel="noopener">CIN TechX</a></span>
+    </div>
+  </div>
+</footer>
+<script>window.AR_LANG="zh";window.AR_ROOT="../";window.AR_T={"noEmail": "接收邮箱尚未配置。", "quoteSubject": "报价申请", "toFill": "姓名待补充", "all": "全部", "onRequest": "价格面议", "add": "加入", "less": "减少数量", "more": "增加数量", "qty": "数量", "noResult": "没有符合搜索条件的商品。", "emptyCart": "您的购物车是空的。", "quoteLine": "另行报价", "plusQuote": " + 另行报价", "remove": "移除", "yourCart": "您的购物车", "yourOrder": "您的订单", "total": "预估总价", "added": "已加入购物车：", "sendHint": "订单内容将自动填入您的聊天或邮件应用，您只需点击发送。", "notSetUp": "订单接收尚未配置。您可以复制订单并发送给我们。", "copied": "订单已复制", "sending": "正在发送……", "sendError": "发送失败，请检查网络后重试。", "dbHint": "订单将直接发送给我们的团队，我们会致电与您确认。", "sentTitle": "订单已发送", "quoteSent": "您的需求已发送，我们会尽快与您联系。", "free": "免费", "mmPayTo": "请通过 {op} 向 {num} 付款", "mmThenRef": "然后在下方填写交易参考号（也可稍后告知我们的团队）。", "mmWeCall": "我们的团队在确认订单时会告知付款号码。", "doneMm": "收到付款后，我们的团队会立即确认订单。", "doneCard": "我们的团队会就刷卡付款与您联系。", "donePickup": "到我们总部提货时付款。订单备好后，我们的团队会通知您。", "doneDelivery": "货到付款。我们的团队会致电与您约定时间。", "errRobot": "人机验证答案不正确，已为您更换问题。", "errTooMany": "该号码提交的订单过多，请一小时后重试或致电我们。", "errUnavailable": "该收货或付款方式已不可用，请刷新页面。", "errAddress": "请填写送货地址。", "errCart": "购物车已失效，请返回商城。", "signedInAs": "当前登录：", "guestHint": "您正在以访客身份下单。", "signInLink": "登录或注册账户", "showPw": "显示密码", "hidePw": "隐藏密码", "pwRules": "密码不符合上述规则。", "pwDiffer": "两次输入的密码不一致。", "badLogin": "登录失败：邮箱或密码错误。", "confirmFirst": "请先点击邮件中的链接确认您的邮箱。", "checkMail": "账户已创建。请点击邮件中的链接确认邮箱后再登录。", "signupFailed": "无法创建账户：", "saved": "已保存。", "noOrders": "您还没有订单。", "modePickup": "总部自提", "modeDelivery": "送货", "st_nouvelle": "订单已收到", "st_confirmée": "订单已确认", "st_livrée": "订单已交付", "st_annulée": "订单已取消", "pay_en attente": "待付款", "pay_payé": "已付款", "pay_remboursé": "已退款", "pay_échoué": "付款失败", "chooseProvince": "请选择省份", "chooseZone": "请选择城市或市镇", "zoneFirst": "请先选择城市或市镇", "errZone": "请先选择省份，再选择城市或市镇。", "details": "查看详情", "adminArea": "您是本网站的管理员。", "adminOpen": "打开管理后台", "numberOf": "{op} 号码", "cardNumberOf": "{op} 卡号", "mmIncomplete": "号码不完整：+243 后应为 9 位数字。", "mmWrongOp": "该号码不是 {op} 号码。", "mmPrefixes": "{op} 号段：", "mmValid": "{op} 号码有效。", "cardIncomplete": "卡号不完整。", "cardInvalid": "卡号无效。", "cardWrongBrand": "该卡号不属于 {op} 卡。", "cardFormat": "有效期格式应为 月/年。", "cardExpired": "卡已过期。", "cardCvv": "CVV 应为 3 位数字。", "cardNotStored": "这些信息不会被保存或传输。", "methMm": "移动支付", "methCard": "银行卡", "onlineOff": "{m}付款尚未接入：该付款方式暂时无法确认。如需立即下单，请选择货到付款。", "payRulePickup": "总部自提：商品款项需全额支付，无需支付运费。", "payRuleDelivery": "送货上门：商品款项及运费（视您的省份及城市或市镇而定）均需全额支付。", "savedAt": "{op}", "copyPrompt": "请复制您的订单："};</script>
+<script src="../config.js"></script>
+<script src="../backend.js"></script>
+<script src="../compte.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>
