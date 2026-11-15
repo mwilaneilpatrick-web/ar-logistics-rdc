@@ -26,7 +26,7 @@
     "Afrimoney": cadre("#7a1f8b", mot("afrimoney", "#fff", 10.500))
   };
   function logo(nom, image) {
-    const b = document.createElement("span"); b.className = "paylogo"; b.title = nom;
+    const b = document.createElement("span"); b.className = "paylogo" + (Object.values(IMAGES_OP).includes(image) ? " plein" : ""); b.title = nom;
     if (image) { const i = document.createElement("img"); i.src = /^https?:/.test(image) ? image : ROOT + image; i.alt = nom; b.append(i); }
     else if (LOGOS[nom]) b.innerHTML = LOGOS[nom];
     else b.textContent = nom;
@@ -34,7 +34,7 @@
   }
   const CARTES = ["Visa", "Mastercard"];
   // Logos officiels fournis ; un opérateur peut en avoir un autre via l'administration (champ « Logo »)
-  const IMAGES_OP = { "M-Pesa": "assets/paiement/mpesa.png" };
+  const IMAGES_OP = { "M-Pesa": "assets/paiement/mpesa.png", "Orange Money": "assets/paiement/orange.png", "Airtel Money": "assets/paiement/airtel.png" };
   const IMAGES_CARTES = { "Visa": "assets/paiement/visa.jpg", "Mastercard": "assets/paiement/mastercard.png" };
 
   // ───────── Données ─────────
